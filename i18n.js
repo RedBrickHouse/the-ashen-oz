@@ -83,7 +83,7 @@
       trailer: "公式トレーラー"
     }
   };
-  function apply(lang) {
+  function apply(lang, updateUrl) {
     var t = T[lang]; if (!t) return;
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
     document.title = t.searchTitle;
@@ -105,9 +105,45 @@
       var k = el.getAttribute("data-i18n-title"); if (t[k] !== undefined) { el.title = t[k]; el.setAttribute("aria-label", t[k]); }
     });
     document.querySelectorAll(".lang-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-lang") === lang); });
+    document.querySelectorAll("[data-ja], [data-ja-alt], [data-ja-aria]").forEach(function (el) {
+      [["data-ja", "textContent"], ["data-ja-alt", "alt"], ["data-ja-aria", "aria-label"]].forEach(function (pair) {
+        if (!el.hasAttribute(pair[0])) return;
+        var prop = pair[1];
+        el._originalI18n = el._originalI18n || {};
+        if (!(prop in el._originalI18n)) el._originalI18n[prop] = prop === "textContent" ? el.textContent : el.getAttribute(prop);
+        var value = lang === "ja" ? el.getAttribute(pair[0]) : el._originalI18n[prop];
+        if (prop === "textContent") el.textContent = value;
+        else if (value === null) el.removeAttribute(prop);
+        else el.setAttribute(prop, value);
+      });
+    });
+    document.querySelectorAll(".lang-btn").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+    var artwork = document.querySelector('meta[property="og:image:alt"]');
+    if (artwork) {
+      if (!artwork.dataset.original) artwork.dataset.original = artwork.content;
+      artwork.content = lang === "ja" ? document.querySelector('meta[property="og:site_name"]').content + " 公式アートワーク" : artwork.dataset.original;
+    }
+    document.querySelectorAll('a[href^="https://store.steampowered.com/"]').forEach(function (a) {
+      var url = new URL(a.href);
+      url.searchParams.set("l", {ko:"koreana",en:"english",zh:"schinese",ja:"japanese"}[lang]);
+      a.href = url.href;
+    });
+    document.querySelectorAll('a[href^="https://redbrickhouse.gg/"]').forEach(function (a) {
+      var url = new URL(a.href);
+      url.pathname = {ko:"/",en:"/en/",zh:"/zh/",ja:"/ja/"}[lang];
+      url.searchParams.delete("lang");
+      a.href = url.href;
+    });
+    if (updateUrl) {
+      var url = new URL(location.href);
+      url.searchParams.set("lang", lang);
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
     try { localStorage.setItem("ashenoz_lang", lang); } catch (e) {}
   }
-  window.setLang = apply;
+  window.setLang = function (lang) { apply(lang, true); };
   function initial() {
     try { var q = new URLSearchParams(location.search).get("lang"); if (q && LANGS.indexOf(q) >= 0) return q; } catch (e) {}
     var l = null; try { l = localStorage.getItem("ashenoz_lang"); } catch (e) {}

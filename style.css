@@ -151,3 +151,12 @@ html:lang(ja) .verse-line,html:lang(ja) .hero-line{font-family:"Noto Serif JP",s
 @media (max-width:600px){.topbar-right{gap:8px}.lang-btn{font-size:10px;padding:6px 7px}}
 html:lang(zh-Hans){--fui:"Inter","Noto Serif SC",sans-serif;--fserif:"Noto Serif SC","Noto Serif KR",serif}
 html:lang(ja){--fui:"Inter","Noto Serif JP",sans-serif;--fserif:"Noto Serif JP","Noto Serif KR",serif}
+html:lang(ja) body{word-break:normal}
+html:lang(ja) .finale-btn{max-width:100%}
+@media (max-width:600px){
+  .topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px}
+  .topbar-right{display:contents}
+  .lang-switch{justify-self:end}
+  .topbar-cta{grid-column:1/-1;justify-self:end}
+  .topbar-logo{width:90px;max-width:100%;height:auto}
+}
