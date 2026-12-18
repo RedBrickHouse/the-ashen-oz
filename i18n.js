@@ -19,7 +19,7 @@
       verse5: "잿빛 주사위의 루프 속에서,<br>도로시는 절망을 베며 잃어버린 기억을 찾아간다",
       plate5: "당신이 알던 오즈는 사라졌다",
       finBtn: "Steam 위시리스트 등록",
-      finNote: "2026년 11월 19~22일 G-STAR, 부산 BEXCO 제2전시장 1층 RED BRICK HOUSE 부스에서 시연할 수 있습니다.",
+      finNote: "<a href=\"https://store.steampowered.com/news/app/4375420/view/713419836693152597?l=koreana\" target=\"_blank\" rel=\"noopener\">1차 비공개 플레이 테스트 기간: 2026년 12월 7일 17:00~12월 21일 23:59 KST.</a><br><a href=\"https://store.steampowered.com/news/app/4375420/view/713419836693154003?l=koreana\" target=\"_blank\" rel=\"noopener\">참가 신청은 마감됐습니다.</a>",
       trailer: "공식 트레일러"
     },
     en: {
@@ -39,7 +39,7 @@
       verse5: "Inside the loop of the Ashen Dice,<br>Dorothy cuts through despair toward her lost memories",
       plate5: "The Oz you knew is gone",
       finBtn: "Wishlist on Steam",
-      finNote: "Play at G-STAR on Nov 19–22, 2026, at the RED BRICK HOUSE booth, BEXCO Exhibition Center 2, 1F, Busan.",
+      finNote: "<a href=\"https://store.steampowered.com/news/app/4375420/view/713419836693152597?l=english\" target=\"_blank\" rel=\"noopener\">First closed playtest period: December 7, 2026 at 17:00 to December 21 at 23:59 KST.</a><br><a href=\"https://store.steampowered.com/news/app/4375420/view/713419836693154003?l=english\" target=\"_blank\" rel=\"noopener\">Applications are closed.</a>",
       trailer: "Official trailer"
     },
     zh: {
@@ -59,7 +59,7 @@
       verse5: "在灰烬骰子的循环中，<br>桃乐丝斩开绝望，寻回失去的记忆",
       plate5: "你所熟知的奥兹已不复存在",
       finBtn: "加入 Steam 愿望单",
-      finNote: "2026年11月19日至22日 G-STAR 期间，欢迎前往釜山 BEXCO 第二展馆1层 RED BRICK HOUSE 展位现场试玩。",
+      finNote: "<a href=\"https://store.steampowered.com/news/app/4375420/view/713419836693152597?l=schinese\" target=\"_blank\" rel=\"noopener\">首次封闭游戏测试时间：2026年12月7日17:00至12月21日23:59 KST。</a><br><a href=\"https://store.steampowered.com/news/app/4375420/view/713419836693154003?l=schinese\" target=\"_blank\" rel=\"noopener\">报名已截止。</a>",
       trailer: "官方预告片"
     },
     ja: {
@@ -79,7 +79,7 @@
       verse5: "灰のダイスのループの中で、<br>ドロシーは絶望を斬り、失われた記憶へと向かう",
       plate5: "あなたの知るオズは、もうない",
       finBtn: "Steamでウィッシュリスト登録",
-      finNote: "2026年11月19〜22日、G-STARのRED BRICK HOUSEブース（釜山BEXCO第2展示場1階）で試遊できます。",
+      finNote: "<a href=\"https://store.steampowered.com/news/app/4375420/view/713419836693152597?l=japanese\" target=\"_blank\" rel=\"noopener\">第1回クローズドプレイテスト期間：2026年12月7日17:00〜12月21日23:59 KST。</a><br><a href=\"https://store.steampowered.com/news/app/4375420/view/713419836693154003?l=japanese\" target=\"_blank\" rel=\"noopener\">参加申し込みは締め切られました。</a>",
       trailer: "公式トレーラー"
     }
   };
@@ -133,7 +133,8 @@
     document.querySelectorAll('a[href^="https://redbrickhouse.gg/"]').forEach(function (a) {
       var url = new URL(a.href);
       url.pathname = {ko:"/",en:"/en/",zh:"/zh/",ja:"/ja/"}[lang];
-      url.searchParams.delete("lang");
+      if (lang === "ko") url.searchParams.set("lang", "ko");
+      else url.searchParams.delete("lang");
       a.href = url.href;
     });
     if (updateUrl) {
@@ -148,6 +149,7 @@
     try { var q = new URLSearchParams(location.search).get("lang"); if (q && LANGS.indexOf(q) >= 0) return q; } catch (e) {}
     var l = null; try { l = localStorage.getItem("ashenoz_lang"); } catch (e) {}
     if (l && LANGS.indexOf(l) >= 0) return l;
+    if (/^ja(?:-|$)/i.test(navigator.language || "")) return "ja";
     return "ko";
   }
   if (document.readyState !== "loading") apply(initial());
