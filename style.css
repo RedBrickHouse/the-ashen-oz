@@ -140,7 +140,7 @@ a{color:inherit;text-decoration:none}
 /* language switch */
 .topbar-right{display:flex;align-items:center;gap:12px}
 .lang-switch{display:inline-flex;border:1px solid rgba(238,240,234,.22);border-radius:999px;overflow:hidden}
-.lang-btn{font-family:var(--fui);font-size:11px;font-weight:600;letter-spacing:.06em;padding:7px 10px;background:transparent;border:0;color:#8b948f;cursor:pointer;transition:.2s}
+.lang-btn{line-height:normal;font-family:var(--fui);font-size:11px;font-weight:600;letter-spacing:.06em;padding:7px 10px;background:transparent;border:0;color:#8b948f;cursor:pointer;transition:.2s}
 .lang-btn+.lang-btn{border-left:1px solid rgba(238,240,234,.16)}
 .lang-btn:hover{color:#eef0ea}
 .lang-btn.active{background:#eef0ea;color:#151412}

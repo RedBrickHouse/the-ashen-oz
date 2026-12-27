@@ -4,7 +4,7 @@
   var T = {
     ko: {
       searchTitle: "잿빛의 오즈 | The Ashen OZ 공식 홈페이지",
-      searchDescription: "잿빛의 오즈는 오즈의 마법사를 어두운 동화로 재해석한 2D 액션 로그라이트입니다. 마녀의 우산을 들고 체인 공격·대시·패링을 연결해 뒤틀린 오즈의 괴물과 보스에 맞서세요.",
+      searchDescription: "『오즈의 마법사』를 다크 판타지로 재해석한 2D 횡스크롤 액션 로그라이트입니다. 도로시는 체인으로 적에게 파고들어 마녀의 우산으로 공격을 받아칩니다.",
       topCta: "Steam 위시리스트",
       heroLine: "잿빛으로 물든 오즈, <br class=\"br-m\">소녀의 동화가 다시 시작된다",
       heroMeta: "잿빛의 오즈 · 2D 다크 액션 로그라이트",
@@ -24,7 +24,7 @@
     },
     en: {
       searchTitle: "The Ashen OZ | Official Website",
-      searchDescription: "Enter a dark reimagining of The Wizard of Oz in this 2D action roguelite. Wield the Witch's Umbrella and chain attacks, dashes and parries through a twisted fairy tale.",
+      searchDescription: "This 2D side-scrolling action roguelite reimagines The Wizard of Oz as a dark fairy tale. Dorothy closes in with her Chain and parries with the Witch’s Umbrella.",
       topCta: "Wishlist on Steam",
       heroLine: "Oz, stained in ash. <br class=\"br-m\">A girl's fairytale begins again",
       heroMeta: "The Ashen OZ · 2D dark action roguelite",
@@ -44,7 +44,7 @@
     },
     zh: {
       searchTitle: "The Ashen OZ | 官方网站",
-      searchDescription: "以黑暗童话重新演绎《绿野仙踪》的 2D 动作 Roguelite。手持魔女之伞，将锁链攻击、冲刺与招架连成流畅连招，迎战扭曲奥兹世界中的怪物与首领。",
+      searchDescription: "这款 2D 横版动作 Roguelite 以黑暗奇幻风格重述《绿野仙踪》。桃乐丝用锁链迅速接近敌人，再用魔女之伞招架攻击。",
       topCta: "加入 Steam 愿望单",
       heroLine: "染上灰烬的奥兹，<br class=\"br-m\">少女的童话再度开始",
       heroMeta: "The Ashen OZ · 2D 黑暗动作 Roguelite",
@@ -64,7 +64,7 @@
     },
     ja: {
       searchTitle: "灰色のオズ The Ashen OZ | 公式サイト",
-      searchDescription: "『オズの魔法使い』をダークな童話として描く2Dアクションローグライト。魔女の傘を手に、チェイン攻撃・ダッシュ・パリィをつなぎ、歪んだオズの怪物やボスに挑もう。",
+      searchDescription: "『オズの魔法使い』をダークファンタジーとして描き直した2D横スクロールアクションローグライト。ドロシーはチェインで敵の懐に飛び込み、魔女の傘で攻撃を弾きます。",
       topCta: "Steamでウィッシュリスト",
       heroLine: "灰に染まったオズ、<br class=\"br-m\">少女の童話がふたたび始まる",
       heroMeta: "The Ashen OZ · 2Dダークアクションローグライト",
@@ -83,21 +83,9 @@
       trailer: "公式トレーラー"
     }
   };
-  function apply(lang, updateUrl) {
+  function apply(lang) {
     var t = T[lang]; if (!t) return;
     document.documentElement.lang = lang === "zh" ? "zh-Hans" : lang;
-    document.title = t.searchTitle;
-    var searchMeta = {
-      description: t.searchDescription,
-      "og:title": t.searchTitle,
-      "og:description": t.searchDescription,
-      "og:locale": {en:"en_US",ko:"ko_KR",zh:"zh_CN",ja:"ja_JP"}[lang]
-    };
-    Object.keys(searchMeta).forEach(function (key) {
-      var attribute = key === "description" ? "name" : "property";
-      var tag = document.querySelector('meta[' + attribute + '="' + key + '"]');
-      if (tag) tag.content = searchMeta[key];
-    });
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var k = el.getAttribute("data-i18n"); if (t[k] !== undefined) el.innerHTML = t[k];
     });
@@ -118,13 +106,8 @@
       });
     });
     document.querySelectorAll(".lang-btn").forEach(function (b) {
-      b.setAttribute("aria-pressed", b.getAttribute("data-lang") === lang ? "true" : "false");
+      b.setAttribute("aria-current", b.getAttribute("data-lang") === lang ? "page" : "false");
     });
-    var artwork = document.querySelector('meta[property="og:image:alt"]');
-    if (artwork) {
-      if (!artwork.dataset.original) artwork.dataset.original = artwork.content;
-      artwork.content = lang === "ja" ? document.querySelector('meta[property="og:site_name"]').content + " 公式アートワーク" : artwork.dataset.original;
-    }
     document.querySelectorAll('a[href^="https://store.steampowered.com/"]').forEach(function (a) {
       var url = new URL(a.href);
       url.searchParams.set("l", {ko:"koreana",en:"english",zh:"schinese",ja:"japanese"}[lang]);
@@ -133,25 +116,36 @@
     document.querySelectorAll('a[href^="https://redbrickhouse.gg/"]').forEach(function (a) {
       var url = new URL(a.href);
       url.pathname = {ko:"/",en:"/en/",zh:"/zh/",ja:"/ja/"}[lang];
-      if (lang === "ko") url.searchParams.set("lang", "ko");
-      else url.searchParams.delete("lang");
+      url.searchParams.delete("lang");
       a.href = url.href;
     });
-    if (updateUrl) {
-      var url = new URL(location.href);
-      url.searchParams.set("lang", lang);
-      history.replaceState(null, "", url.pathname + url.search + url.hash);
-    }
     try { localStorage.setItem("ashenoz_lang", lang); } catch (e) {}
   }
-  window.setLang = function (lang) { apply(lang, true); };
-  function initial() {
-    try { var q = new URLSearchParams(location.search).get("lang"); if (q && LANGS.indexOf(q) >= 0) return q; } catch (e) {}
-    var l = null; try { l = localStorage.getItem("ashenoz_lang"); } catch (e) {}
-    if (l && LANGS.indexOf(l) >= 0) return l;
-    if (/^ja(?:-|$)/i.test(navigator.language || "")) return "ja";
-    return "ko";
+  // Each published language has its own HTML, including the default at /.
+  function languageURL(lang) {
+    var locale = lang === "zh" ? "zh-Hans" : lang;
+    var alternate = document.querySelector('link[hreflang="' + locale + '"]');
+    var url = new URL(location.href);
+    url.pathname = new URL(alternate.href).pathname;
+    url.searchParams.delete("lang");
+    return url;
   }
-  if (document.readyState !== "loading") apply(initial());
-  else document.addEventListener("DOMContentLoaded", function () { apply(initial()); });
+  function languageLinks() {
+    document.querySelectorAll("a.lang-btn").forEach(function (a) {
+      a.href = languageURL(a.dataset.lang).href;
+    });
+  }
+  function initial() {
+    // Accept old shared ?lang= links without changing this document's canonical.
+    var requested = new URLSearchParams(location.search).get("lang");
+    if (LANGS.indexOf(requested) >= 0) {
+      location.replace(languageURL(requested).href);
+      return;
+    }
+    apply(document.documentElement.lang.split("-")[0]);
+    languageLinks();
+    window.addEventListener("hashchange", languageLinks);
+  }
+  if (document.readyState !== "loading") initial();
+  else document.addEventListener("DOMContentLoaded", initial);
 })();
