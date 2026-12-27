@@ -3,7 +3,7 @@
   var LANGS = ["ko", "en", "zh", "ja"];
   var T = {
     ko: {
-      searchTitle: "잿빛의 오즈 The Ashen OZ | 2D 다크 액션 로그라이트",
+      searchTitle: "잿빛의 오즈 | The Ashen OZ 공식 홈페이지",
       searchDescription: "잿빛의 오즈는 오즈의 마법사를 어두운 동화로 재해석한 2D 액션 로그라이트입니다. 마녀의 우산을 들고 체인 공격·대시·패링을 연결해 뒤틀린 오즈의 괴물과 보스에 맞서세요.",
       topCta: "Steam 위시리스트",
       heroLine: "잿빛으로 물든 오즈, <br class=\"br-m\">소녀의 동화가 다시 시작된다",
@@ -23,7 +23,7 @@
       trailer: "공식 트레일러"
     },
     en: {
-      searchTitle: "The Ashen OZ | 2D Dark Fantasy Action Roguelite",
+      searchTitle: "The Ashen OZ | Official Website",
       searchDescription: "Enter a dark reimagining of The Wizard of Oz in this 2D action roguelite. Wield the Witch's Umbrella and chain attacks, dashes and parries through a twisted fairy tale.",
       topCta: "Wishlist on Steam",
       heroLine: "Oz, stained in ash. <br class=\"br-m\">A girl's fairytale begins again",
@@ -43,7 +43,7 @@
       trailer: "Official trailer"
     },
     zh: {
-      searchTitle: "The Ashen OZ | 2D 黑暗幻想动作 Roguelite",
+      searchTitle: "The Ashen OZ | 官方网站",
       searchDescription: "以黑暗童话重新演绎《绿野仙踪》的 2D 动作 Roguelite。手持魔女之伞，将锁链攻击、冲刺与招架连成流畅连招，迎战扭曲奥兹世界中的怪物与首领。",
       topCta: "加入 Steam 愿望单",
       heroLine: "染上灰烬的奥兹，<br class=\"br-m\">少女的童话再度开始",
@@ -63,7 +63,7 @@
       trailer: "官方预告片"
     },
     ja: {
-      searchTitle: "灰色のオズ The Ashen OZ | 2Dアクションローグライト",
+      searchTitle: "灰色のオズ The Ashen OZ | 公式サイト",
       searchDescription: "『オズの魔法使い』をダークな童話として描く2Dアクションローグライト。魔女の傘を手に、チェイン攻撃・ダッシュ・パリィをつなぎ、歪んだオズの怪物やボスに挑もう。",
       topCta: "Steamでウィッシュリスト",
       heroLine: "灰に染まったオズ、<br class=\"br-m\">少女の童話がふたたび始まる",
